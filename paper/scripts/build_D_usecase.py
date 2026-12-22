@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Experiment D (use case): tables tab:usecase_matching, tab:usecase_join, tab:missingness and figures
-fig:usecase_matching (d14_fig2_abbinamenti.pdf), fig:missingness (d15_fig1_heatmap.pdf).
+"""Experiment D (use case): Table 9a (matching), Tables S12 (join) and S13 (missingness), Figure S6
+(d14_fig3_griglia.pdf), Figure S7 (d15_fig1_heatmap.pdf) and d14_fig2_abbinamenti.pdf (shares of Table 9a, not in the paper).
 
-Input : results/experiments/D_case_study/d14_integrazione__{2_abbinamenti,7_join_A,7_join_B}.csv
+Input : results/experiments/D_case_study/d14_integrazione__{2_abbinamenti,3_griglia,7_join_A,7_join_B}.csv
         (pipeline/experiments/D_case_study/d14_integrazione_descrittiva.ipynb)
         results/experiments/D_case_study/d15_missingness__{dominio,comparabilita_dominio,dominio_x_regione,
         controlli}.csv (pipeline/experiments/D_case_study/d15_missingness.ipynb)
         pipeline/config/codregione_map.json (region names)
 Output: tables/tab_usecase_matching, tab_usecase_join_keys, tab_usecase_join_values, tab_missingness (.csv/.tex)
-        figures/d14_fig2_abbinamenti, d15_fig1_heatmap (.pdf/.png)
+        figures/d14_fig2_abbinamenti, d14_fig3_griglia, d15_fig1_heatmap (.pdf/.png)
 """
 import json
 
@@ -39,6 +39,7 @@ DOM_EN_FIG = {"Salute e Mortalità": "Health & mortality", "Previdenza Sociale":
               "Violenza": "Violence", "Dati Ospedalieri": "Hospital data", "Salute Mentale": "Mental health",
               "Personale del SSN": "NHS staff", "Dispositivi Medici": "Medical devices",
               "Sistema Sanitario Nazionale": "National health service", "Farmaceutica": "Pharmaceutical"}
+GRID_CELLS = ("0/126", "100/126", "126/126")  # Figure S6, in the order of PATHS
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 STYLE = {"font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
          "legend.fontsize": 7, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
@@ -78,6 +79,34 @@ def fig_matching(w):
         ax.set_axisbelow(True)
         ax.legend(loc="lower right", frameon=False, ncol=3, bbox_to_anchor=(1, 1.0))
         save_fig(fig, "d14_fig2_abbinamenti")
+        plt.close(fig)
+
+
+def fig_grid(chk):
+    """Figure S6: unit-year cells joined in all the three pairs with AIFA (cell 11 of d14_integrazione_descrittiva)."""
+    short = {"ITC1": "PIE", "ITC2": "VDA", "ITC3": "LIG", "ITC4": "LOM", "ITF1": "ABR", "ITF2": "MOL", "ITF3": "CAM",
+             "ITF4": "PUG", "ITF5": "BAS", "ITF6": "CAL", "ITG1": "SIC", "ITG2": "SAR", "ITH1": "BZ", "ITH2": "TN",
+             "ITH3": "VEN", "ITH4": "FVG", "ITH5": "EMR", "ITI1": "TOS", "ITI2": "UMB", "ITI3": "MAR", "ITI4": "LAZ"}
+    a = read(D, "d14_integrazione__3_griglia.csv")
+    years = [c for c in a.columns if c.isdigit()]
+    with plt.rc_context(STYLE):
+        fig, axes = plt.subplots(1, 3, figsize=(7, 3.6), sharey=True)
+        for ax, (p, lab, col), exp in zip(axes, PATHS, GRID_CELLS):
+            g = a[a["PERCORSO"] == p].set_index("UNIT")[years].astype(bool)
+            ax.imshow(g.to_numpy(dtype=float), cmap=matplotlib.colors.ListedColormap(["#f0efec", col]), vmin=0, vmax=1,
+                      aspect="auto")
+            ax.set_xticks(range(len(years)), [y[2:] for y in years])
+            n = f"{int(g.to_numpy().sum())}/{g.size}"
+            chk.eq(f"usecase grid {p}", n, exp)
+            ax.set_title(f"{lab}\n{n} cells", color=INK)
+            ax.set_xticks(np.arange(-.5, len(years)), minor=True)
+            ax.set_yticks(np.arange(-.5, len(g)), minor=True)
+            ax.grid(which="minor", color="white", lw=1.5)
+            ax.tick_params(which="minor", length=0)
+            for sp in ax.spines.values():
+                sp.set_visible(False)
+        axes[0].set_yticks(range(len(g)), [short[u] for u in g.index])
+        save_fig(fig, "d14_fig3_griglia")
         plt.close(fig)
 
 
@@ -207,6 +236,7 @@ def main():
     chk = Checks("D use case")
     w = usecase_matching(chk)
     fig_matching(w)
+    fig_grid(chk)
     usecase_join(chk)
     missingness(chk)
     fig_heatmap()

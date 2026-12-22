@@ -7,7 +7,8 @@ harmonises and serves Italian public-health open data (Ministero della Salute, A
 ISTAT), together with the scripts that regenerate every experimental table and figure
 of the accompanying paper.
 
-> Version 0.1.0. The DOI of the data snapshot is added at its deposit on Zenodo.<!-- REPO_EXP_261111 -->
+> Version 0.2.0: confidence intervals of the matching evaluation by cluster bootstrap over datasets, updated
+> tables and figures, number parsing decided by column in the Transform. The results of the paper refer to this version.<!-- REPO_V020 -->
 
 ## Repository layout
 
@@ -41,7 +42,7 @@ python paper/make_all.py                             # tables and figures from r
 ### Rebuilding the results from the data
 
 The harmonised data snapshot (all tables produced by the Transform for AIFA, ISTAT
-and MINIS) is being deposited on Zenodo; its DOI will be added here.<!-- REPO_REL_261111 --> Unpack it and point `MEDITA_HOME` to
+and MINIS) is available from the authors on reasonable request. Unpack it and point `MEDITA_HOME` to
 the folder that contains `data/output/<SOURCE>/` and `config/`:
 
 ```bash
@@ -51,10 +52,11 @@ python paper/make_all.py --from-data
 
 ### What can and cannot be redistributed
 
-- **Data snapshot:** derived from open data; released under CC BY 4.0 (see `DATA_LICENSE.md`).
+- **Data snapshot:** derived from open data; not part of this repository, available on reasonable request under
+  CC BY 4.0 (see `DATA_LICENSE.md`).
 - **Health-news corpus:** copyrighted articles; neither the articles nor the code that
   collects them are redistributed. Only aggregated counts (documents per year and topic) are
-  published in `results/news/`; they are enough to rebuild Figure 2.3.<!-- REPO_NEWS_261111 -->
+  published in `results/news/`; they are enough to rebuild Figure S4.<!-- REPO_NEWS_261111 -->
 
 ## Running the ETL pipeline
 
@@ -83,12 +85,15 @@ The text sources (health news) are not part of this repository: the articles are
 
 | Paper | Script | Needs |
 |---|---|---|
-| Table 2.4, Figure 2.2 — corpus by domain and year | `paper/scripts/data_topic_stats.py` → `fig_data_topics.py` | data snapshot (only to recompute `results/data/`) |
-| Figure 2.3 — news by topic and year | `paper/scripts/fig_news_topics.py` | `results/news/` (aggregated counts) |
-| Storage benchmark, query latency, lakehouse features; Figure query latency (A) | `paper/scripts/build_A_storage.py` | `results/experiments/A_storage_benchmark/`, `A_lake/` |
-| Matching quality, threshold, baselines, ablation, superkey, scalability; Figures threshold and baselines (B) | `paper/scripts/build_B_transform.py` | `results/experiments/B_*/` |
-| HANK metrics, comparison, NMISS, abstention; Figure abstention (C) | `paper/scripts/build_C_hank.py` | `results/experiments/C_hank_eval/` (per-question scores only) |
-| Use-case matching and join, missingness; Figures matching and missingness (D) | `paper/scripts/build_D_usecase.py` | `results/experiments/D_case_study/` |
+| Table 2, Fig. S3: corpus by domain and year | `paper/scripts/data_topic_stats.py` → `fig_data_topics.py` | data snapshot (only to recompute `results/data/`) |
+| Fig. S4: news by topic and year | `paper/scripts/fig_news_topics.py` | `results/news/` (aggregated counts) |
+| Table 5b (storage and query latency), Table 6a (lakehouse features) (A) | `paper/scripts/build_A_storage.py` | `results/experiments/A_storage_benchmark/`, `A_lake/` |
+| Tables 3 and 4, Figs. 2 and 3; Tables S3 to S8 (B) | `paper/scripts/build_B_transform.py` | `results/experiments/B_*/` |
+| Tables 7 and 8; Tables S10 and S11, Fig. S5 (C) | `paper/scripts/build_C_hank.py` | `results/experiments/C_hank_eval/` (per-question scores only) |
+| Table 9a; Tables S12 and S13, Figs. S6 and S7 (D) | `paper/scripts/build_D_usecase.py` | `results/experiments/D_case_study/` |
+
+Figure and table numbers are those of the paper; S marks Additional file 1. `figures/fig_repro` (query latency) and
+`figures/d14_fig2_abbinamenti` (shares of Table 9a) are not in the paper, which gives the same values in tables.
 
 ## Experiments
 
@@ -102,7 +107,7 @@ python paper/make_all.py --from-experiments          # re-export results/experim
 
 ## Citation
 
-See `CITATION.cff`. A DOI is assigned by Zenodo to each GitHub release. Software DOI (all versions): [10.5281/zenodo.24143031](https://doi.org/10.5281/zenodo.24143031); version 0.1.0: [10.5281/zenodo.24143032](https://doi.org/10.5281/zenodo.24143032).
+See `CITATION.cff`. A DOI is assigned by Zenodo to each GitHub release. Software DOI (all versions): [10.5281/zenodo.24143031](https://doi.org/10.5281/zenodo.24143031); version 0.1.0: [10.5281/zenodo.24143032](https://doi.org/10.5281/zenodo.24143032). The DOI of version 0.2.0 is on the Zenodo page.
 
 ## Licence
 

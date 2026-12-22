@@ -36,6 +36,9 @@ WORKBOOKS = [
     ("B_fuzzy_eval", "out/b4_risultati.xlsx", None),
     ("B_baseline", "out/b6_baseline_*.xlsx", ["coppie", "metriche", "valentine", "controllo_b2",
                                              "copertura_wordnet", "ambiente"]),
+    ("B_rev_bootstrap", "**/b2_cluster_bootstrap.xlsx", ["tab3_canonical", "curva_80_95", "sensibilita", "bca",
+                                                        "strati", "dataset", "A2_files_sheets"]),
+    ("B_rev_bootstrap", "**/b6_cluster_bootstrap.xlsx", ["dAUC", "AUC_AP"]),
     ("B_ablation", "out/b3_sintesi_ablation.xlsx", ["README", "sintesi", "var_code_con_effetto", "errori",
                                                    "controllo_full", "file_usati"]),
     ("B_superkey", "out/superkey_tests_*.xlsx", None),
@@ -44,6 +47,7 @@ WORKBOOKS = [
     # HANK: scores only. The questions, contexts and answers come from the copyrighted news corpus.
     ("C_hank_eval", "out/kaggle_c4/out/c4_metrics.xlsx", ["README", "classic", "nmiss", "hallucinations",
                                                         "abstention_C12", "confusion_C12", "per_answer", "env"]),
+    ("C_hank_eval", "out/c11b_answers_only.xlsx", None),
     ("D_case_study", "out/d14_integrazione_*.xlsx", None),
     ("D_case_study", "out/d15_missingness_*.xlsx", None),
 ]

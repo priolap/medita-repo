@@ -1,0 +1,10 @@
+strato,dataset,domini,dataset_con_MATCH,TP,FP,FN
+Domini accorpati,16,"Farmaci, Logistica, Previdenza Sociale, Indicatori Sociodemografici, Violenza, Educazione e Disabilità",4,6.0,0,2
+Salute Mentale,14,Salute Mentale,3,2.0,0,1
+Dati Ospedalieri,9,Dati Ospedalieri,0,0.0,1,0
+Farmaceutica,9,Farmaceutica,4,3.5,1,3
+Sistema Sanitario Nazionale,8,Sistema Sanitario Nazionale,4,2.0,0,2
+Salute e Mortalità,7,Salute e Mortalità,0,0.0,0,0
+Personale del SSN,6,Personale del SSN,0,0.0,0,0
+Importazioni Alimentari,5,Importazioni Alimentari,5,5.0,0,1
+Dispositivi Medici,5,Dispositivi Medici,2,5.5,0,0

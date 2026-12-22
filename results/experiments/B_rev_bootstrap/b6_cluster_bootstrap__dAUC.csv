@@ -1,0 +1,15 @@
+schema,metodo,AUC,dAUC,ic_lo,ic_hi,esclude_zero,ic_lo_coppie,ic_hi_coppie,repliche_indefinite
+PRINCIPALE (come Tab. 3),coma,0.962045,0.007499,-0.010666,0.037237,False,-0.0121,0.0293,0
+PRINCIPALE (come Tab. 3),jaro_winkler,0.919753,-0.034792,-0.077071,-0.011803,True,-0.0611,-0.0119,0
+PRINCIPALE (come Tab. 3),embedding,0.902969,-0.051576,-0.12289,0.032918,False,-0.1204,0.0106,0
+PRINCIPALE (come Tab. 3),cupid,0.901235,-0.053311,-0.106545,0.023668,False,-0.0983,-0.0086,0
+PRINCIPALE (come Tab. 3),token_set,0.894552,-0.059994,-0.113051,0.011994,False,-0.1085,-0.0173,0
+PRINCIPALE (come Tab. 3),sflooding,0.888379,-0.066167,-0.126092,0.027009,False,-0.1203,-0.0144,0
+PRINCIPALE (come Tab. 3),cupid_ita,0.884553,-0.069993,-0.131034,0.016649,False,-0.1251,-0.0167,0
+"dataset, senza strati",coma,0.962045,0.007499,-0.011792,0.036259,False,-0.0121,0.0293,0
+"dataset, senza strati",jaro_winkler,0.919753,-0.034792,-0.074168,-0.012624,True,-0.0611,-0.0119,0
+"dataset, senza strati",embedding,0.902969,-0.051576,-0.126226,0.032433,False,-0.1204,0.0106,0
+"dataset, senza strati",cupid,0.901235,-0.053311,-0.114879,0.019333,False,-0.0983,-0.0086,0
+"dataset, senza strati",token_set,0.894552,-0.059994,-0.11962,0.00701,False,-0.1085,-0.0173,0
+"dataset, senza strati",sflooding,0.888379,-0.066167,-0.136533,0.022102,False,-0.1203,-0.0144,0
+"dataset, senza strati",cupid_ita,0.884553,-0.069993,-0.141837,0.012341,False,-0.1251,-0.0167,0

@@ -32,7 +32,7 @@ Nuove generazioni: Gemma-2 (`google/gemma-2-9b-it`) e Llama-3 (`DeepMount00/Llam
 Esiti verificati:
 - c0: top-4 identico al contesto del paper per 100/100 domande; 1.142.457 chunk, 31.934 copie di testi
   già presenti (articoli duplicati nel corpus).
-- c1: 240 candidate scritte con un LLM (Claude), 80 per livello; livello verificato con GPT-4
+- c1: 240 candidate scritte con un LLM, 80 per livello; livello verificato con GPT-4
   (`gpt-4-0613`, prompt Tabella A.9 del DKE, `RAG/scripts/llm_judge_agreement.py`): accordo 67,1%,
   kappa 0,506; 200 estratte a caso stratificando per livello (seed 100).
 - c2: 300 domande; per Q001–Q100 top-4 identico al paper (100/100).

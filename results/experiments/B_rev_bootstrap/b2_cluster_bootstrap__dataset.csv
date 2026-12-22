@@ -1,0 +1,80 @@
+var_code,fonte,dominio,origine_TAG,strato,famiglia,coppie_pesate,TP,FP,FN,TN,con_MATCH
+AASL_ANAGRAFI_ELEN,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,AASL_ANAGRAFI,3.183,0.0,0.0,0.0,3.183,False
+AASL_STAFFDIP_TIPO,MINIS,Personale del SSN,varianti con suffisso numerico,Personale del SSN,AASL_STAFFDIP,0.5,0.0,0.0,0.0,0.5,False
+AASL_STAFFLEX_TIPO,MINIS,Personale del SSN,catalogo,Personale del SSN,AASL_STAFFLEX,1.0,0.0,0.0,0.0,1.0,False
+AASL_STAFFUNI_TIPO,MINIS,Personale del SSN,varianti con suffisso numerico,Personale del SSN,AASL_STAFFUNI,0.5,0.0,0.0,0.0,0.5,False
+ACCE_SEMIRESI_EROG,MINIS,Salute Mentale,catalogo,Salute Mentale,ACCE_SEMIRESI,1.083,0.0,0.0,0.0,1.083,False
+ALIM_EXCHANGE_VIVI,MINIS,Importazioni Alimentari,catalogo,Importazioni Alimentari,ALIM_EXCHANGE,1.833,1.833,0.0,0.0,0.0,True
+ANAG_UTENTRAT_DDSM,MINIS,Salute Mentale,catalogo,Salute Mentale,ANAG_UTENTRAT,0.833,0.0,0.0,0.0,0.833,False
+ANIM_EXCHANGE_VIVI,MINIS,Importazioni Alimentari,catalogo,Importazioni Alimentari,ANIM_EXCHANGE,1.833,1.833,0.0,0.0,0.0,True
+APPA_SANITARI_ELEN,MINIS,Farmaceutica,catalogo,Farmaceutica,APPA_SANITARI,3.708,0.0,0.0,0.0,3.708,False
+ATTI_CONCESSI_ELEN,MINIS,Farmaceutica,catalogo,Farmaceutica,ATTI_CONCESSI,12.0,0.0,0.0,0.0,12.0,False
+AUTO_DISTFARM_DETT,MINIS,Farmaceutica,catalogo,Farmaceutica,AUTO_DISTFARM,8.111,0.0,0.0,1.0,7.111,True
+AUTO_DISTFARM_ELEN,MINIS,Farmaceutica,catalogo,Farmaceutica,AUTO_DISTFARM,2.183,0.0,0.0,1.0,1.183,True
+CASE_ACCREDIT_AASL,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,CASE_ACCREDIT,3.542,1.0,0.0,0.5,2.042,True
+CLAS_NAZIONAL_CCND,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,CLAS_NAZIONAL,4.0,1.0,0.0,0.0,3.0,True
+CONT_UTENTRAT_DSM1,MINIS,Salute Mentale,catalogo,Salute Mentale,CONT_UTENTRAT,0.833,0.0,0.0,0.0,0.833,False
+CONT_UTENTRAT_DSM2,MINIS,Salute Mentale,catalogo,Salute Mentale,CONT_UTENTRAT,0.583,0.0,0.0,0.0,0.583,False
+CONT_UTENTRAT_DSM3,MINIS,Salute Mentale,catalogo,Salute Mentale,CONT_UTENTRAT,0.833,0.0,0.0,0.0,0.833,False
+CONT_UTENTRAT_DSM4,MINIS,Salute Mentale,catalogo,Salute Mentale,CONT_UTENTRAT,0.583,0.0,0.0,0.0,0.583,False
+COST_DISPMEDI_AASL,MINIS,Dispositivi Medici,catalogo,Dispositivi Medici,COST_DISPMEDI,6.25,5.0,0.0,0.0,1.25,True
+COST_MEDICINA_FASC,MINIS,Dispositivi Medici,catalogo,Dispositivi Medici,COST_MEDICINA,2.0,0.0,0.0,0.0,2.0,False
+DDSM_STAFFALL_CONV,MINIS,Personale del SSN,catalogo,Personale del SSN,DDSM_STAFFALL,0.667,0.0,0.0,0.0,0.667,False
+DDSM_STAFFALL_TIPO,MINIS,Personale del SSN,catalogo,Personale del SSN,DDSM_STAFFALL,0.667,0.0,0.0,0.0,0.667,False
+DEMO_UTENTRAT_DDSM,MINIS,Salute Mentale,catalogo,Salute Mentale,DEMO_UTENTRAT,0.833,0.0,0.0,0.0,0.833,False
+DIAG_UTENTRAT_DDSM,MINIS,Salute Mentale,catalogo,Salute Mentale,DIAG_UTENTRAT,0.583,0.0,0.0,0.0,0.583,False
+DIAS_UTENTRAT_DDSM,MINIS,Salute Mentale,catalogo,Salute Mentale,DIAS_UTENTRAT,1.583,0.0,0.0,0.0,1.583,False
+DISP_POSLETTO_REGI,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,DISP_POSLETTO,1.083,0.0,0.0,0.0,1.083,False
+DISP_POSLETTO_STRU,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,DISP_POSLETTO,1.53,0.0,0.0,0.0,1.53,False
+DISP_POSLETTO_TIPO,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,DISP_POSLETTO,3.28,0.0,0.0,0.0,3.28,False
+DSET_DISPOSIT_MEDI,MINIS,Dispositivi Medici,catalogo,Dispositivi Medici,DSET_DISPOSIT,4.75,0.0,0.0,0.0,4.75,False
+ELEN_BROKERME_AUTO,MINIS,Farmaci,catalogo,Domini accorpati,ELEN_BROKERME,2.111,1.0,0.0,0.0,1.111,True
+ELEN_CONSULTO_FAMI,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,ELEN_CONSULTO,3.558,0.0,0.0,0.0,3.558,False
+ELEN_FARMACIE_AUTO,MINIS,Farmaceutica,catalogo,Farmaceutica,ELEN_FARMACIE,1.849,0.0,0.0,0.0,1.849,False
+ELEN_IRCSSASL_AUSL,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,ELEN_IRCSSASL,0.696,0.0,0.0,0.0,0.696,False
+ELEN_NAZIONAL_DIRE,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,ELEN_NAZIONAL,8.75,0.0,0.0,1.0,7.75,True
+ELEN_PARAFARM_DETT,MINIS,Farmaceutica,catalogo,Farmaceutica,ELEN_PARAFARM,5.183,3.0,0.0,1.0,1.183,True
+ELEN_PARAFARM_NAZI,MINIS,Farmaceutica,catalogo,Farmaceutica,ELEN_PARAFARM,1.183,0.0,0.0,0.0,1.183,False
+EQUI_STRUTTUR_AASL,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,EQUI_STRUTTUR,1.542,0.0,0.0,0.5,1.042,True
+ETAS_DIMISSIO_OSPE,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,ETAS_DIMISSIO,2.333,0.0,0.5,0.0,1.833,False
+FARM_ESTERUSO_ITAL,MINIS,Farmaci,catalogo,Domini accorpati,FARM_ESTERUSO,5.5,0.0,0.0,1.0,4.5,True
+FARM_GALENICI_MAGI,MINIS,Farmaci,catalogo,Domini accorpati,FARM_GALENICI,10.5,5.0,0.0,0.0,5.5,True
+FARM_VETERINA_AUTO,MINIS,Farmaci,catalogo,Domini accorpati,FARM_VETERINA,7.333,0.0,0.0,1.0,6.333,True
+FDSM_REGOLAME_UNEU,MINIS,Dispositivi Medici,catalogo,Dispositivi Medici,FDSM_REGOLAME,2.571,0.5,0.0,0.0,2.071,True
+IMPO_ALIMENTI_ANIM,MINIS,Importazioni Alimentari,catalogo,Importazioni Alimentari,IMPO_ALIMENTI,3.0,0.333,0.0,1.0,1.667,True
+IMPO_DANIMALI_VIVI,MINIS,Importazioni Alimentari,catalogo,Importazioni Alimentari,IMPO_DANIMALI,2.833,0.667,0.0,0.0,2.167,True
+IMPO_VEGETALE_MANG,MINIS,Importazioni Alimentari,catalogo,Importazioni Alimentari,IMPO_VEGETALE,1.167,0.333,0.0,0.0,0.833,True
+ISTI_DIMISSIO_OSPE,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,ISTI_DIMISSIO,1.333,0.0,0.5,0.0,0.833,False
+PRES_TERRITOR_EROG,MINIS,Salute Mentale,catalogo,Salute Mentale,PRES_TERRITOR,1.083,0.0,0.0,0.0,1.083,False
+PROD_FITOSANI_AUTO,MINIS,Farmaceutica,catalogo,Farmaceutica,PROD_FITOSANI,24.5,0.5,0.0,0.0,24.0,True
+REPA_ATTIVITA_PUBB,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,REPA_ATTIVITA,1.863,0.0,0.0,0.0,1.863,False
+SERD_STAFFALL_TIPO,MINIS,Personale del SSN,catalogo,Personale del SSN,SERD_STAFFALL,2.667,0.0,0.0,0.0,2.667,False
+SITI_LOGISTIC_FARM,MINIS,Logistica,catalogo,Domini accorpati,SITI_LOGISTIC,2.516,0.0,0.0,0.0,2.516,False
+STAB_LOGISTIC_ANIM,MINIS,Logistica,catalogo,Domini accorpati,STAB_LOGISTIC,7.905,0.0,0.0,0.0,7.905,False
+STAB_LOGISTIC_SUBA,MINIS,Logistica,catalogo,Domini accorpati,STAB_LOGISTIC,6.905,0.0,0.0,0.0,6.905,False
+STRU_ATTIVITA_AASL,MINIS,Sistema Sanitario Nazionale,catalogo,Sistema Sanitario Nazionale,STRU_ATTIVITA,5.5,0.0,0.0,0.0,5.5,False
+TIPO_DIMISSIO_OSPE,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,TIPO_DIMISSIO,1.0,0.0,0.0,0.0,1.0,False
+TRAU_DIMISSIO_OSPE,MINIS,Dati Ospedalieri,catalogo,Dati Ospedalieri,TRAU_DIMISSIO,0.333,0.0,0.0,0.0,0.333,False
+UTEN_AMMESSIA_RESI,MINIS,Salute Mentale,catalogo,Salute Mentale,UTEN_AMMESSIA,1.583,1.0,0.0,0.0,0.583,True
+UTEN_DIMESSIA_RESI,MINIS,Salute Mentale,catalogo,Salute Mentale,UTEN_DIMESSIA,1.583,1.0,0.0,0.0,0.583,True
+UTEN_INCARICO_SOST,MINIS,Salute Mentale,catalogo,Salute Mentale,UTEN_INCARICO,1.5,0.0,0.0,1.0,0.5,True
+UTEN_INCARICO_TRAT,MINIS,Salute Mentale,catalogo,Salute Mentale,UTEN_INCARICO,0.5,0.0,0.0,0.0,0.5,False
+WEEK_DISPMEDI_AASL,MINIS,Dispositivi Medici,catalogo,Dispositivi Medici,WEEK_DISPMEDI,4.75,0.0,0.0,0.0,4.75,False
+FARM_ACQUISTI_AIFA,AIFA,Farmaceutica,catalogo,Farmaceutica,FARM_ACQUISTI,10.0,0.0,1.0,0.0,9.0,False
+DCAR_ENTPREVDIP_PA,ISTAT,Previdenza Sociale,catalogo,Domini accorpati,DCAR_ENTPREVDIP,3.02,0.0,0.0,0.0,3.02,False
+DCAR_ENTPREVENT_PA,ISTAT,Previdenza Sociale,catalogo,Domini accorpati,DCAR_ENTPREVENT,5.02,0.0,0.0,0.0,5.02,False
+DCAR_ENTPREVSPE_PA,ISTAT,Previdenza Sociale,catalogo,Domini accorpati,DCAR_ENTPREVSPE,5.02,0.0,0.0,0.0,5.02,False
+DCCV_AVQ_FAMIGLIE,ISTAT,Indicatori Sociodemografici,catalogo,Domini accorpati,DCCV_AVQ,3.853,0.0,0.0,0.0,3.853,False
+DCCV_AVQ_PERSONE,ISTAT,Indicatori Sociodemografici,catalogo,Domini accorpati,DCCV_AVQ,3.324,0.0,0.0,0.0,3.324,False
+DCCV_AVQ_PERSONE1,ISTAT,Indicatori Sociodemografici,catalogo,Domini accorpati,DCCV_AVQ,3.324,0.0,0.0,0.0,3.324,False
+DCCV_VIOL_CARAT,ISTAT,Violenza,catalogo,Domini accorpati,DCCV_VIOL,24.52,0.0,0.0,0.0,24.52,False
+DCIS_CMORTEM,ISTAT,Salute e Mortalità,catalogo,Salute e Mortalità,DCIS_CMORTEM,6.805,0.0,0.0,0.0,6.805,False
+DCIS_DECESSI,ISTAT,Salute e Mortalità,catalogo,Salute e Mortalità,DCIS_DECESSI,4.824,0.0,0.0,0.0,4.824,False
+DCIS_IVG_CARATTDON,ISTAT,Salute e Mortalità,catalogo,Salute e Mortalità,DCIS_IVG,14.039,0.0,0.0,0.0,14.039,False
+DCIS_IVG_CARATTEV1,ISTAT,Salute e Mortalità,catalogo,Salute e Mortalità,DCIS_IVG,20.52,0.0,0.0,0.0,20.52,False
+DCIS_IVG_MIGRAZIONE,ISTAT,Salute e Mortalità,catalogo,Salute e Mortalità,DCIS_IVG,3.52,0.0,0.0,0.0,3.52,False
+DCIS_MORTALITA1,ISTAT,Salute e Mortalità,catalogo,Salute e Mortalità,DCIS_MORTALITA1,1.258,0.0,0.0,0.0,1.258,False
+DCIS_RSERVSAN,ISTAT,Dati Ospedalieri,catalogo,Dati Ospedalieri,DCIS_RSERVSAN,5.091,0.0,0.0,0.0,5.091,False
+DCIS_SCUOLEDIS,ISTAT,Educazione e Disabilità,catalogo,Domini accorpati,DCIS_SCUOLEDIS,5.52,0.0,0.0,0.0,5.52,False
+DCIS_SCUOLESORDI,ISTAT,Educazione e Disabilità,catalogo,Domini accorpati,DCIS_SCUOLESORDI,3.52,0.0,0.0,0.0,3.52,False
+DCIS_SUICIDI,ISTAT,Salute e Mortalità,catalogo,Salute e Mortalità,DCIS_SUICIDI,10.824,0.0,0.0,0.0,10.824,False

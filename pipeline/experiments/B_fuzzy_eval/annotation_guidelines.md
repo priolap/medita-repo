@@ -52,11 +52,9 @@ Per decidere si usano il nome grezzo (`raw_*`), il nome normalizzato (`attr_*`),
 
 ## Procedura
 
-1. A1 annota l'intero file `annotation_A1.xlsx`.
-2. A2 annota `annotation_A2.xlsx` (circa 100 coppie) senza vedere le etichette di A1.
-3. Si lancia lo step `agreement`, che calcola il kappa e genera `adjudication.xlsx` con i disaccordi.
-4. A1 e A2 discutono ogni disaccordo e scrivono l'etichetta concordata nella colonna `FINAL`.
-5. Si rilancia `agreement`, che produce `gold_standard.csv` e `gold_standard_report.json`.
+1. Le coppie sono estratte dai log della pipeline: una riga per ogni confronto fatto dal fuzzy matcher, 546 coppie distinte in tutto.
+2. Per una parte delle coppie l'etichetta è stata proposta con l'assistenza di un LLM.
+3. Tutte le etichette sono state verificate dagli autori con le regole di questo documento, sui nomi e sugli esempi di valori.
+4. Le coppie `INCERTO` (8) sono escluse: restano 538 coppie etichettate, 85 `MATCH` e 453 `NON_MATCH`.
 
-Annotare in sessioni di 50–80 coppie al massimo, per limitare l'affaticamento. Se una regola non copre un caso, aggiungerla qui con un esempio prima di proseguire, così A2 lavora con le stesse regole.
-
+Il file finale è `out/fuzzy_annotato_2026.xlsx`, foglio `Annotazione`.

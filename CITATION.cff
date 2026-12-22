@@ -7,11 +7,17 @@ authors:
     given-names: Maria Paola
     affiliation: "University of Cagliari"
     orcid: "https://orcid.org/0009-0002-4076-0103"   # REPO_EXP_261111
+  - family-names: Ortu
+    given-names: Marco
+    affiliation: "University of Cagliari"
+  - family-names: Tonelli
+    given-names: Roberto
+    affiliation: "University of Cagliari"
 license: MIT
 repository-code: "https://github.com/priolap/medita-repo"
 doi: 10.5281/zenodo.24143031   # REPO_DOI_261111: concept DOI (all versions)
-version: "0.1.0"
-date-released: "2026-11-11"   # REPO_REL_261111: date of release v0.1.0
+version: "0.2.0"
+date-released: "2026-12-22"   # REPO_V020: date of release v0.2.0
 keywords:
   - data lakehouse
   - public health

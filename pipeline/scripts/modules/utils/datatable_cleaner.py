@@ -28,6 +28,15 @@ class DataFrameCleaner:
                  return row['name_out']
          return None
         
+    def usa_punto_decimale(self, serie):
+        # PATCH_FORMAT_NUMBER_20261222: nella colonna il punto e' il separatore decimale?
+        testi = pd.Series([v.strip() for v in serie.dropna().unique() if isinstance(v, str)], dtype=object)
+        if testi.empty:
+            return False
+        italiano = testi.str.contains(r'(?:,\d+$)|(?:^[+-]?\d{1,3}(?:\.\d{3}){2,}$)', regex=True)
+        decimale = testi.str.contains(r'^[+-]?(?:\d*\.(?:\d{1,2}|\d{4,})|0\.\d{3}|\d{4,}\.\d{3})$', regex=True)
+        return bool(decimale.any() and not italiano.any())
+
     def format_number(self, value):
         
         _pattern = r"""(?x)       # enable verbose mode (which ignores whitespace and comments)
@@ -67,7 +76,13 @@ class DataFrameCleaner:
         if pd.isnull(value):
             return value
         else:
+            # PATCH_FORMAT_NUMBER_20261222: celle gia' numeriche e colonne con il punto decimale
+            if isinstance(value, (int, float, np.integer, np.floating)):
+                return int(value) if value % 1 == 0 else float(value)
             value = str(value)
+            if getattr(self, '_punto_decimale', False) and re.match(r'^\s*[+-]?\d*\.\d+\s*$', value):
+                numero = float(value)
+                return int(numero) if numero % 1 == 0 else numero
         
         # check if the number is preceded by a leading zero (010)
         if re.match(r'^0\d+$', value):
@@ -227,7 +242,12 @@ class DataFrameCleaner:
         # format the numbers in the desired UK format
         numeric_map = self.col_MAP.loc[self.col_MAP['dtype'] == 'numeric','name_out']
         numeric_cols = [x for x in self.df.columns if x in numeric_map.values]
-        self.df[numeric_cols] = self.df[numeric_cols].map(lambda value: self.format_number(value) )
+        for col in numeric_cols:  # PATCH_FORMAT_NUMBER_20261222: convenzione del punto decisa per colonna
+            self._punto_decimale = self.usa_punto_decimale(self.df[col])
+            if self._punto_decimale:
+                self.log.append(f'{col}: punto letto come separatore decimale')
+            self.df[col] = self.df[col].map(lambda value: self.format_number(value))
+        self._punto_decimale = False
         for col in numeric_cols:
             self.df[col] = pd.to_numeric(self.df[col], errors='coerce')
         # manage exceptions  that are ad-hoc

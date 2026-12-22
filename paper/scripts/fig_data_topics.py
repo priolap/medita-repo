@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figure 2.2 (observations per year and domain) and Table 2.4 (statistics by domain).
+"""Figure S3 (observations per year and domain) and Table 2 (statistics by domain).
 
 Input : results/data/table_stats.csv, yearly_obs.csv, features.csv, snapshot.json
         (produced by data_topic_stats.py)
@@ -65,7 +65,7 @@ def main():
     t.to_csv(TABLES / "tab_2_4_topic_stats.csv")
     (TABLES / "tab_2_4_topic_stats.tex").write_text(write_tex(t, snapshot, len(stats)), encoding="utf-8")
 
-    # ---- Figure 2.2: stacked bars, 7 largest domains + Other --------------------------
+    # ---- Figure S3: stacked bars, 7 largest domains + Other --------------------------
     pivot = yearly.pivot_table(index="year", columns="topic", values="observations",
                                aggfunc="sum", fill_value=0)
     pivot = pivot.reindex(range(pivot.index.min(), pivot.index.max() + 1), fill_value=0)

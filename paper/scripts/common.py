@@ -23,7 +23,7 @@ def medita_home():
     home = Path(env) if env else REPO.parents[1]
     if not (home / "data" / "output").is_dir():
         raise SystemExit(f"MEDITA data not found in {home}. Set MEDITA_HOME to the folder "
-                         "that contains data/output/<SOURCE>/ (e.g. the unpacked Zenodo snapshot).")
+                         "that contains data/output/<SOURCE>/ (the data snapshot is available on request).")
     return home
 
 

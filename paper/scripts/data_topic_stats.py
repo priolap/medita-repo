@@ -14,7 +14,7 @@ Definitions (as in the paper):
   observations = cells with a value; missing = cells with no value available in the source
   (empty, or written as the text "nan" by the Transform);
   yearly observations = non-missing cells of the rows of a year, ANNO itself excluded;
-  tables without ANNO (registries) count in Table 2.4 but not in Figure 2.2.
+  tables without ANNO (registries) count in Table 2 but not in Figure S3.
 Large tables are read in chunks, so the whole corpus never sits in memory.
 """
 import json

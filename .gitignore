@@ -9,7 +9,7 @@ venv/
 *.bak
 *.bak_*
 
-# data never committed (snapshot on Zenodo; raw inputs re-downloadable)
+# data never committed (snapshot on request; raw inputs re-downloadable)
 # REPO_261031: "data/" also matched results/data/, which IS committed
 /data/
 pipeline/data/

@@ -16,11 +16,11 @@ log di PRODUZIONE dello snapshot unico (letture complete, niente dry run):
    Sono escluse sia le righe con quel file sia i confronti del file successivo con quel file (file_prev);
 3. riporta le etichette gia' validate (gold standard 2025, fuzzy_annotato.xlsx nell'archivio) sulle coppie
    identiche (step, colonna, candidato): il fuzzy e' deterministico e il ratio e' lo stesso;
-4. per le coppie nuove usa le bozze di bozze_claude_2026.csv (da validare; LABEL vuota = da annotare).
+4. per le coppie nuove usa le bozze di bozze_2026.csv (non distribuito; da validare; LABEL vuota = da annotare).
 
 Scrive experiments\B_fuzzy_eval\out\fuzzy_annotato_2026.xlsx con i fogli:
   Annotazione     una riga per applicazione del fuzzy (input di b4_stats.py stats); colonna 'fonte':
-                  "B3 2025" / "Claude 2025" = etichetta gia' validata, "bozza Claude 2026" = da validare
+                  "B3 2025" / "LLM 2025" = etichetta gia' validata, "bozza LLM 2026" = da validare
   coppie_nuove    le coppie distinte nuove, con la bozza: si valida QUI (LABEL, NOTE), poi si rilancia
                   questo script con --validate per riportarle nel foglio Annotazione
   escluse         righe tolte per l'errore della fonte
@@ -48,7 +48,7 @@ LOGS = [os.path.join(HOME, "logs", "fuzzy", f) for f in (
 ESCLUSI = {"scambi_di_alimenti_di_origine_animale_01_07_2024_31_12_2024.csv":
            "errore della fonte: ogni riga tra virgolette, letta come una sola colonna (decisione 29/10/2026)"}
 OLD = os.path.join(HOME, "experiments", "old", "prima_del_rerun_20261029", "B_fuzzy_eval", "out", "fuzzy_annotato.xlsx")
-BOZZE = os.path.join(HERE, "bozze_claude_2026.csv")
+BOZZE = os.path.join(HERE, "bozze_2026.csv")
 OUT = os.path.join(HERE, "out", "fuzzy_annotato_2026.xlsx")
 STEPS = ("canonical", "files", "sheets")
 SKIP = ("identical_columns", "new_group")
@@ -88,7 +88,7 @@ def main():
         fonte_nuove = "validata 2026"
     else:
         nuove = pd.read_csv(BOZZE, dtype=str, keep_default_na=False, encoding="utf-8-sig")
-        fonte_nuove = "bozza Claude 2026"
+        fonte_nuove = "bozza LLM 2026"
     nuove = nuove.drop_duplicates(KEY).set_index(KEY)
 
     lab, note, fonte = [], [], []

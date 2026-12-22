@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figure 2.3: health-news documents per year and topic.
+"""Figure S4: health-news documents per year and topic.
 
 Input : results/news/news_year_topic.csv (aggregated, published)
 Output: figures/fig_2_3_news_topics_over_time.{pdf,png}

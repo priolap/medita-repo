@@ -1,0 +1,11 @@
+Stratum,Sources,Datasets,With matches,Pairs,Matching
+Mental Health,MINIS,14,3,14,3
+Hospital Data,"ISTAT, MINIS",9,0,33,0
+Pharmaceuticals,"AIFA, MINIS",9,4,73,7
+National Health System,MINIS,8,4,36,4
+Health and Mortality,ISTAT,7,0,70,0
+NSS Personnel,MINIS,6,0,6,0
+Medical Devices,MINIS,5,2,22,6
+Food,MINIS,5,5,11,6
+Other domains (pooled),"ISTAT, MINIS",16,4,113,8
+All,"AIFA, ISTAT, MINIS",79,22,330,33

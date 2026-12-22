@@ -24,13 +24,13 @@ ENV = dict({"SOURCE_DATE_EPOCH": "1794355200"}, **os.environ)
 
 # (name, script, kind)  kind: "data" = needs the MEDITA snapshot, "build" = only needs results/,
 # "export" = copies the outputs of the experiments to results/experiments/ (tools/export_results.py).
-# REPO_NEWS_261111: Figure 2.3 is built from the aggregated counts in results/news/.
+# REPO_NEWS_261111: Figure S4 is built from the aggregated counts in results/news/.
 # REPO_EXP_261111: experiments A-D; every build_*.py checks its values against the paper.
 STEPS = [
     ("Corpus statistics by domain and year", "data_topic_stats.py", "data"),
     ("Export of the experiment results",      "../../tools/export_results.py", "export"),
-    ("Figure 2.2 and Table 2.4",              "fig_data_topics.py",  "build"),
-    ("Figure 2.3",                            "fig_news_topics.py",  "build"),
+    ("Table 2 and Figure S3",                 "fig_data_topics.py",  "build"),
+    ("Figure S4",                             "fig_news_topics.py",  "build"),
     ("A storage and lakehouse: tables and figure", "build_A_storage.py",   "build"),
     ("B Transform: tables and figures",            "build_B_transform.py", "build"),
     ("C HANK: tables and figure",                  "build_C_hank.py",      "build"),

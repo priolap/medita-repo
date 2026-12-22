@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Experiment C (HANK): tables tab:gemma2_all, tab:hank_comparison, tab:nmiss, tab:abstention and figure
-fig:abstention (c12_confusion.pdf).
+"""Experiment C (HANK): Table 7 (comparison), Table 8 (abstention), Tables S10 (all metrics) and S11 (NMISS),
+Figure S5 (c12_confusion.pdf).
 
 Input : results/experiments/C_hank_eval/c4_metrics__{per_answer,classic,nmiss,hallucinations,abstention_C12}.csv
         (pipeline/experiments/C_hank_eval/c4_metrics.py, run on Kaggle). The files hold per-question scores
@@ -23,7 +23,7 @@ MODELS = {"gemma2": "Gemma-2", "llama3": "Llama-3"}
 B, SEED = 10_000, 20261101
 CI_METRICS = {"EM": "EM", "ROUGE-1 F1": "ROUGE1_REF_F1", "ROUGE-L F1": "ROUGEL_REF_F1", "BLEU-4": "BLEU",
               "METEOR": "METEOR", "BERTScore F1": "BERT_F1", "Halluc. rate": "IS_HALL"}
-# same order and seed as experiments/paper_rev/c11_bootstrap_ci.py (01/11/2026): the metric list of that
+# same order and seed as pipeline/experiments/C_hank_eval/c11_bootstrap_ci.py: the metric list of that
 # script is replayed so that the random stream is identical
 C11_ORDER = {"EM": "EM", "ROUGE-1 F1": "ROUGE1_REF_F1", "ROUGE-2 F1": "ROUGE2_REF_F1", "ROUGE-L F1": "ROUGEL_REF_F1",
              "BLEU-4": "BLEU", "METEOR": "METEOR", "BERTScore F1": "BERT_F1", "Hallucination rate": "IS_HALL"}
@@ -120,6 +120,20 @@ def hank_comparison(chk, pa):
         "$-$0.273, $-$0.167")))
 
 
+def text_figures(chk, pa):
+    """Values quoted in Section 5.4 and not in a table."""  # REPO_V020
+    g, l = per_model(pa)
+    new = g["SET"] != "paper"
+    chk.eq("questions new/original", f"{int(new.sum())}/{int((~new).sum())}", "200/100")
+    chk.eq("ROUGE-1 F1 new questions", f(g.loc[new, "ROUGE1_REF_F1"].mean()), "0.737")
+    chk.eq("ROUGE-1 F1 original questions", f(g.loc[~new, "ROUGE1_REF_F1"].mean()), "0.721")
+    for lab, d, exp in (("Gemma-2", g, "22/140"), ("Llama-3", l, "57/135")):
+        ans = ~d["MOD_ABS"].astype(bool)
+        chk.eq(f"hallucinations when {lab} does not abstain", f"{int(d.loc[ans, 'IS_HALL'].sum())}/{int(ans.sum())}", exp)
+    s = read(C, "c11b_answers_only__Sheet1.csv").set_index("misura").loc["Hallucination rate, non-abstaining responses"]
+    chk.eq("hallucination rate without abstentions", f"{f(100 * s.gemma2, 1)} {f(100 * s.llama3, 1)}", "15.7 42.2")
+
+
 def nmiss(chk, nm):
     n = nm[(nm.SET == "ALL") & (nm.LEVEL == "ALL")].set_index(["METRIC", "MODEL"])
     cell = lambda r: f"{f(r['OUTPERF_%'], 1)} [{f(r.WILSON_LO, 1)}, {f(r.WILSON_HI, 1)}] ({int(r.VALID)})"
@@ -188,6 +202,7 @@ def main():
     pa = read(C, "c4_metrics__per_answer.csv")
     gemma2_all(chk, pa, read(C, "c4_metrics__classic.csv"), read(C, "c4_metrics__hallucinations.csv"))
     hank_comparison(chk, pa)
+    text_figures(chk, pa)
     nmiss(chk, read(C, "c4_metrics__nmiss.csv"))
     tot = abstention(chk, read(C, "c4_metrics__abstention_C12.csv"))
     fig_confusion(tot)
