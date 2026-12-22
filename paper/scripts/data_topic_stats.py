@@ -11,7 +11,8 @@ Output: results/data/table_stats.csv       one row per table
         results/data/snapshot.json         input folders and files used
 
 Definitions (as in the paper):
-  observations = non-missing cells; missing = empty cells;
+  observations = cells with a value; missing = cells with no value available in the source
+  (empty, or written as the text "nan" by the Transform);
   yearly observations = non-missing cells of the rows of a year, ANNO itself excluded;
   tables without ANNO (registries) count in Table 2.4 but not in Figure 2.2.
 Large tables are read in chunks, so the whole corpus never sits in memory.
@@ -27,6 +28,8 @@ import pandas as pd
 from common import CONFIG, RESULTS, SOURCES, medita_home
 
 CHUNK = 500_000
+# PATCH_NAN_261222: the Transform writes empty source cells as the text "nan"; same list as the Load
+NA_VALUES = ["", "nan", "NaN", "None"]
 
 # PATCH_ALIM_ESCLUSA_261031: source error excluded from the statistics (as in the experiments).
 # MINIS file scambi_di_alimenti_di_origine_animale_01_07_2024_31_12_2024.csv (ALIM_EXCHANGE_VIVI,
@@ -63,7 +66,7 @@ def scan_table(path, glued_prefix=None):
     yearly = defaultdict(int)
     excluded = 0  # PATCH_ALIM_ESCLUSA_261031
     for chunk in pd.read_csv(path, sep="|", dtype=str, keep_default_na=False,
-                             na_values=[""], chunksize=CHUNK, low_memory=False):
+                             na_values=NA_VALUES, chunksize=CHUNK, low_memory=False):  # PATCH_NAN_261222
         if glued_prefix:  # PATCH_ALIM_ESCLUSA_261031
             glued = [c for c in chunk.columns if c.startswith(glued_prefix)]
             if len(glued) != 1:
@@ -93,7 +96,7 @@ def main():
     out = RESULTS / "data"
     out.mkdir(parents=True, exist_ok=True)
 
-    tables, yearly_rows, feat_rows, snapshot = [], [], [], {"medita_home": str(home),
+    tables, yearly_rows, feat_rows, snapshot = [], [], [], {"medita_home": ".",
                                                            "created": datetime.now().isoformat(timespec="seconds"),
                                                            "sources": {}}
     for src in SOURCES:
